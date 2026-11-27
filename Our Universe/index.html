@@ -41,7 +41,7 @@
         </div>
     </header>
 
-    <audio id="lagu" src="music/your name.mp3" data-volume="0.4" loop preload="none"></audio>
+    <audio id="lagu" src="music/your name 2.mp3" data-volume="0.4" loop preload="none"></audio>
     <audio id="sfx-tombol" data-volume="0.7" preload="auto"></audio>
     <audio id="sfx-bintang" data-volume="0.8" preload="auto"></audio>
     <audio id="sfx-warp" data-volume="0.8" preload="auto"></audio>
@@ -119,10 +119,24 @@
 
     <section id="page-3" class="page" data-chapter="Bab 3">
         <div class="stack">
-            <div class="eclipse" aria-hidden="true">
-                <div class="eclipse-sun"></div>
-                <div class="eclipse-moon"></div>
-            </div>
+            <svg class="rasi" viewBox="-100 -40 200 120" aria-hidden="true">
+                <path class="rasi-line" d="M-83 -23 L-48 29 L0 62 L48 29 L83 -23 L0 -11 Z"/>
+
+                <circle class="rasi-halo rasi-s1" cx="-83" cy="-23" r="12"/>
+                <circle class="rasi-core rasi-s1" cx="-83" cy="-23" r="3.5"/>
+
+                <circle class="rasi-halo rasi-s2" cx="-48" cy="29" r="12"/>
+                <circle class="rasi-core rasi-s2" cx="-48" cy="29" r="3.5"/>
+
+                <circle class="rasi-halo rasi-s3" cx="0" cy="62" r="12"/>
+                <circle class="rasi-core rasi-s3" cx="0" cy="62" r="3.5"/>
+
+                <circle class="rasi-halo rasi-s4" cx="48" cy="29" r="12"/>
+                <circle class="rasi-core rasi-s4" cx="48" cy="29" r="3.5"/>
+
+                <circle class="rasi-halo rasi-s5" cx="83" cy="-23" r="12"/>
+                <circle class="rasi-core rasi-s5" cx="83" cy="-23" r="3.5"/>
+            </svg>
 
             <h2>Surat Untukmu</h2>
             <p class="hint">Usap untuk membuka</p>
@@ -132,14 +146,13 @@
 
                 <div class="letter">
                     <p class="letter-to">Untuk kamu</p>
-                    <p class="letter-body">asmaraloka dengan kisah manis didalamnya. <br> matahari yang terus menyala terang di alam semesta tidak sehangat senyuman manis mu.</p>
+                    <p class="letter-body">seperti Perseus yang menyelamatkan Andromeda. keduanya berakhir menjadi rasi bintang, bersebelahan di langit. sekiranya takdir membolehkan, di langit nanti, beristirahat lah di sebelah ku.</p>
                     <p class="letter-sign">udeputi</p>
                 </div>
             </div>
 
             <div class="actions">
-                <button class="btn" data-action="reset-scratch">Usap lagi</button>
-                <button class="btn btn-primary" data-action="replay">Ulangi</button>
+                <a class="btn" href="https://t.me/USERNAME" target="_blank" rel="noopener">Hubungi aku</a>
             </div>
         </div>
     </section>

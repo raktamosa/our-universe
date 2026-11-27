@@ -483,6 +483,11 @@ h2 {
     transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
+a.btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
 .btn:hover {
     background: var(--surface-2);
     border-color: rgba(228, 232, 238, 0.28);
@@ -604,36 +609,55 @@ h2 {
     font-size: 12px;
 }
 
-.eclipse {
-    position: relative;
-    width: 120px;
-    height: 120px;
+.rasi {
+    width: 190px;
+    height: 114px;
     margin: 4px 0 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    overflow: visible;
 }
 
-.eclipse-sun {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--cream);
-    box-shadow: 0 0 0 8px rgba(var(--cream-rgb), 0.14);
+.rasi-line {
+    fill: none;
+    stroke: rgba(var(--accent-rgb), 0.85);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
 }
 
-.eclipse-moon {
-    position: absolute;
-    width: 84%;
-    height: 84%;
-    border-radius: 50%;
-    background: var(--bg);
-    transform: translate(-20px, -12px);
-    transition: transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+.rasi-core {
+    fill: var(--accent);
+    opacity: 0.55;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rasi-core 5s ease-in-out infinite;
 }
 
-.page.active .eclipse-moon {
-    transform: none;
+.rasi-halo {
+    fill: rgba(var(--accent-rgb), 0.55);
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rasi-halo 5s ease-in-out infinite;
+}
+
+.rasi-s1 { animation-delay: 0s; }
+.rasi-s2 { animation-delay: 1s; }
+.rasi-s3 { animation-delay: 2s; }
+.rasi-s4 { animation-delay: 3s; }
+.rasi-s5 { animation-delay: 4s; }
+
+@keyframes rasi-core {
+    0% { opacity: 0.45; transform: scale(1); fill: var(--accent); }
+    8% { opacity: 1; transform: scale(1.5); fill: var(--cream); }
+    24% { opacity: 1; transform: scale(1.35); fill: var(--cream); }
+    40%, 100% { opacity: 0.45; transform: scale(1); fill: var(--accent); }
+}
+
+@keyframes rasi-halo {
+    0% { opacity: 0; transform: scale(0.4); }
+    8% { opacity: 1; transform: scale(1); }
+    24% { opacity: 0.8; transform: scale(1.1); }
+    40%, 100% { opacity: 0; transform: scale(0.4); }
 }
 
 #page-3 .hint {
@@ -776,9 +800,9 @@ h2 {
         padding: 20px 32px;
     }
 
-    .eclipse {
-        width: 140px;
-        height: 140px;
+    .rasi {
+        width: 220px;
+        height: 132px;
     }
 }
 

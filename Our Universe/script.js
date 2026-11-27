@@ -584,10 +584,6 @@ function synthWarp(build) {
         osc.start(t);
         osc.stop(t + build + 2.3);
     });
-
-    for (let i = 0; i < 7; i++) {
-        bell(scale[i + 2], t + build + i * 0.11, 2.6, 0.11 - i * 0.008);
-    }
 }
 
 function hasFile(element) {
@@ -691,10 +687,9 @@ function retrySong() {
     window.addEventListener(name, retrySong, { passive: true });
 });
 
-applyVolume(readSavedVolume() !== null ? readSavedVolume() : Math.min(1, Number(song.dataset.volume || 1)));
+applyVolume(0.4);
 
 volumeSlider.addEventListener('input', () => applyVolume(Number(volumeSlider.value)));
-volumeSlider.addEventListener('change', saveVolume);
 
 audioButton.addEventListener('click', () => {
     songWanted = false;
@@ -723,7 +718,7 @@ const idleStatus = igniteStatus.textContent.trim();
 const ringLength = 471;
 const holdRate = 84;
 const releaseRate = 150;
-const songTrigger = 10;
+const songTrigger = 100;
 
 let songStarted = false;
 let holdValue = 0;
