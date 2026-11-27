@@ -687,7 +687,7 @@ function retrySong() {
     window.addEventListener(name, retrySong, { passive: true });
 });
 
-applyVolume(0.4);
+applyVolume(0.3);
 
 volumeSlider.addEventListener('input', () => applyVolume(Number(volumeSlider.value)));
 
