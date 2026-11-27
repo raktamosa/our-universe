@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Universe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="universe-canvas"></canvas>
+
+    <header class="topbar">
+        <div class="chip chapter">
+            <span class="dot"></span>
+            <span id="chapter-label">Bab 1</span>
+        </div>
+
+        <nav class="chip dots" aria-label="Navigasi bab">
+            <button class="nav-dot active" data-goto="1" aria-label="Bab 1"></button>
+            <button class="nav-dot" data-goto="2" aria-label="Bab 2"></button>
+            <button class="nav-dot" data-goto="3" aria-label="Bab 3"></button>
+        </nav>
+
+        <div class="audio-wrap">
+            <button id="audio-toggle" class="chip audio" data-on="music: on" data-off="Lagu: Off" aria-label="Putar atau hentikan lagu">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+            <span id="audio-text">Music</span>
+        </button>
+        <div class="chip volume">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                </svg>
+                <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume lagu">
+            </div>
+        </div>
+    </header>
+
+    <audio id="lagu" src="music/your name.mp3" data-volume="0.4" loop preload="none"></audio>
+    <audio id="sfx-tombol" data-volume="0.7" preload="auto"></audio>
+    <audio id="sfx-bintang" data-volume="0.8" preload="auto"></audio>
+    <audio id="sfx-warp" data-volume="0.8" preload="auto"></audio>
+
+    <div id="wish-toast" class="toast" role="status">
+        <p id="wish-toast-quote" class="toast-quote"></p>
+    </div>
+
+    <section id="page-1" class="page active" data-chapter="Bab 1">
+        <div class="stack">
+            <h1></h1>
+
+            <p class="lead">Di antara banyak bintang, <span class="accent">kita</span> yang bertemu.</p>
+
+            <div id="ignite-stage" class="ignite-stage" role="button" tabindex="0" aria-label="Tekan dan tahan inti cahaya">
+                <div class="orbit-track">
+                    <div id="star-a" class="orbit-star a"></div>
+                    <div id="star-b" class="orbit-star b"></div>
+                </div>
+
+                <svg class="progress-ring" viewBox="0 0 170 170" aria-hidden="true">
+                    <circle class="ring-track" cx="85" cy="85" r="75"/>
+                    <circle id="ring-fill" class="ring-fill" cx="85" cy="85" r="75"/>
+                </svg>
+
+                <div class="ignite-core">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span>tahan</span>
+                </div>
+            </div>
+
+            <p id="ignite-status" class="status" data-holding="Tahan terus..." data-done="Sampai Jumpa">Tekan &amp; tahan</p>
+
+            <!-- <button class="link" data-goto="2">Lewati</button> -->
+        </div>
+    </section>
+
+    <section id="page-2" class="page" data-chapter="Bab 2">
+        <canvas id="constellation-canvas"></canvas>
+
+        <div class="page-head">
+            <h2>Bintang Kita</h2>
+            <p id="constellation-hint" class="hint">
+                <span class="hint-idle">Sentuh bintangnya (<span id="star-counter">0</span>/5)</span>
+                <span class="hint-done">Sudah terhubung semua</span>
+            </p>
+        </div>
+
+        <div id="memory-modal" class="modal">
+            <div class="card">
+                <button class="close" data-action="close" aria-label="Tutup">&times;</button>
+
+                <div class="photo">
+                    <img id="memory-photo" alt="">
+                </div>
+
+                <p id="memory-date" class="card-date"></p>
+                <h3 id="memory-title"></h3>
+                <p id="memory-story" class="card-story"></p>
+
+                <div class="card-actions">
+                    <!-- <button class="btn" data-action="prev">Sebelumnya</button>
+                    <button class="btn" data-action="next">Berikutnya</button> -->
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn" data-action="wish">Bintang jatuh</button>
+            <button class="btn btn-primary" data-goto="3">Lanjut</button>
+        </div>
+    </section>
+
+    <section id="page-3" class="page" data-chapter="Bab 3">
+        <div class="stack">
+            <div class="eclipse" aria-hidden="true">
+                <div class="eclipse-sun"></div>
+                <div class="eclipse-moon"></div>
+            </div>
+
+            <h2>Surat Untukmu</h2>
+            <p class="hint">Usap untuk membuka</p>
+
+            <div class="scratch-box">
+                <canvas id="scratch-canvas" data-label="Usap di sini"></canvas>
+
+                <div class="letter">
+                    <p class="letter-to">Untuk kamu</p>
+                    <p class="letter-body">asmaraloka dengan kisah manis didalamnya. <br> matahari yang terus menyala terang di alam semesta tidak sehangat senyuman manis mu.</p>
+                    <p class="letter-sign">udeputi</p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn" data-action="reset-scratch">Usap lagi</button>
+                <button class="btn btn-primary" data-action="replay">Ulangi</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="memory-data" hidden>
+        <article class="memory-item">
+            <img src="picture/p1.jfif" alt="Pertama ketemu">
+            <span class="memory-date">Bintang 1</span>
+            <h3>Pertama Ketemu</h3>
+            <p>Awalnya cuma ngobrol sebentar, tapi dari situ semuanya berubah.</p>
+        </article>
+
+        <article class="memory-item">
+            <img src="picture/p2.jfif" alt="Tawamu">
+            <span class="memory-date">Bintang 2</span>
+            <h3>Tawamu</h3>
+            <p>Tiap ngobrol sama kamu, waktu terasa cepat banget.</p>
+        </article>
+
+        <article class="memory-item">
+            <img src="picture/p3.jfif" alt="Tempat pulang">
+            <span class="memory-date">Bintang 3</span>
+            <h3>Tempat Pulang</h3>
+            <p>Cerah atau mendung, kamu selalu jadi tempat aku pulang.</p>
+        </article>
+
+        <article class="memory-item">
+            <img src="picture/p4.jfif" alt="Rencana kita">
+            <span class="memory-date">Bintang 4</span>
+            <h3>Rencana Kita</h3>
+            <p>Hal-hal kecil yang bikin aku nunggu hari esok bareng kamu.</p>
+        </article>
+
+        <article class="memory-item">
+            <img src="picture/p5.jfif" alt="Sampai sekarang">
+            <span class="memory-date">Bintang 5</span>
+            <h3>Sampai Sekarang</h3>
+            <p>Terima kasih sudah ada di semua ini.</p>
+        </article>
+    </div>
+
+    <ul id="wish-data" hidden>
+        <li>“Di antara banyak bintang, aku cuma cari kamu.”</li>
+        <li>“Kamu kebetulan paling indah.”</li>
+        <li>“Sejauh apa pun, kita lihat bulan yang sama.”</li>
+        <li>“Semoga kita selalu dijaga.”</li>
+        <li>“Terima kasih sudah ada.”</li>
+    </ul>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
