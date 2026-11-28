@@ -812,12 +812,3 @@ a.btn {
         padding: 7px 12px;
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition-duration: 0.01ms !important;
-    }
-}

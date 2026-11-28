@@ -10,7 +10,7 @@ const textColor = readVar('--text');
 const mutedColor = readVar('--muted');
 const coverColor = readVar('--cover');
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion = false;
 
 const timing = {
     normal: { build: 1500, release: 2400 },
